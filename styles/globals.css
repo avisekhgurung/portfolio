@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg-light text-slate-900;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.18), transparent 34%),
+      radial-gradient(circle at 86% 10%, rgba(217, 119, 6, 0.16), transparent 38%),
+      linear-gradient(145deg, #fffdf8 0%, #fff7ed 44%, #fef3c7 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300
+    bg-primary text-white hover:bg-orange-800;
+  }
+  .btn-outline {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200
+    border-2 border-primary text-primary hover:bg-primary hover:text-white;
+  }
+  .contactInput {
+    @apply w-full outline-none rounded-lg px-4 py-3 border
+    bg-white/95 border-orange-200
+    text-slate-900 placeholder-slate-500
+    transition-all focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .section-title {
+    @apply text-sm font-semibold uppercase tracking-widest text-primary mb-4;
+  }
+  .section-heading {
+    @apply text-2xl md:text-3xl font-bold text-slate-900;
+  }
+  .section-3d {
+    perspective: 1100px;
+  }
+  .section-3d > * {
+    animation: sectionFloat 8s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transition: transform 400ms ease, box-shadow 400ms ease;
+    will-change: transform;
+  }
+  .section-3d > *:hover {
+    transform: rotateX(4deg) rotateY(-5deg) translateY(-6px) translateZ(24px);
+  }
+  .section-3d:nth-of-type(even) > * {
+    animation-delay: 1.4s;
+  }
+  .section-3d:nth-of-type(3n) > * {
+    animation-delay: 2.3s;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 237, 213, 0.95);
+    box-shadow: 0 18px 36px -26px rgba(154, 52, 18, 0.55);
+    backdrop-filter: blur(9px);
+  }
+  .elevated-3d {
+    animation: objectFloat 6.8s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+  .elevated-3d:hover {
+    transform: translateY(-5px) translateZ(20px);
+    box-shadow: 0 20px 40px -26px rgba(124, 45, 18, 0.6);
+  }
+}
+
+@keyframes sectionFloat {
+  0%,
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) translateY(0) translateZ(0);
+  }
+  50% {
+    transform: rotateX(1.4deg) rotateY(-1.8deg) translateY(-8px) translateZ(10px);
+  }
+}
+
+@keyframes objectFloat {
+  0%,
+  100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-7px) translateZ(14px);
+  }
+}
